@@ -4,97 +4,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BounceVerse | Interactive Playground</title>
+    <title>BounceVerse</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <span class="tag">INTERACTIVE PHYSICS PLAYGROUND</span>
-        <h1>BounceVerse<span>✦</span></h1>
-        <p>Create chaos. Control gravity. Catch them all.</p>
-    </header>
+    <h1>BounceVerse</h1>
+    <p>A little playground for bouncing balls!</p>
 
-    <main>
-        <div class="stats">
-            <div class="stat">
-                <span>Balls Remaining</span>
-                <strong id="ballCount">25</strong>
-            </div>
+    <div class="stats">
+        <p>Balls Remaining: <span id="count">25</span></p>
+        <p>Score: <span id="score">0</span></p>
+    </div>
 
-            <div class="stat">
-                <span>Your Score</span>
-                <strong id="score">0</strong>
-            </div>
+    <canvas></canvas>
 
-            <div class="stat">
-                <span>Game Status</span>
-                <strong id="status">Playing</strong>
-            </div>
-        </div>
+    <div class="buttons">
+        <button onclick="addBall()">Add Ball</button>
+        <button onclick="pauseGame()" id="pause">Pause</button>
+        <button onclick="resetGame()">Reset</button>
+        <button onclick="clearBalls()">Clear</button>
+    </div>
 
-        <canvas id="canvas"></canvas>
+    <div class="settings">
 
-        <div class="controls">
-            <button id="add">+ Add Ball</button>
-            <button id="pause">⏸ Pause</button>
-            <button id="reset">↻ Reset</button>
-            <button id="clear">Clear All</button>
-        </div>
+        <label>
+            Speed
+            <input type="range" id="speed"
+                min="1" max="5" value="1">
+        </label>
 
-        <section class="settings">
-            <div class="setting">
-                <label for="speed">
-                    Speed: <span id="speedValue">1</span>x
-                </label>
-                <input type="range" id="speed"
-                    min="0.2" max="3" step="0.1" value="1">
-            </div>
+        <label>
+            Gravity
+            <input type="range" id="gravity"
+                min="0" max="0.5" step="0.05" value="0">
+        </label>
 
-            <div class="setting">
-                <label for="gravity">
-                    Gravity: <span id="gravityValue">0</span>
-                </label>
-                <input type="range" id="gravity"
-                    min="0" max="0.5" step="0.05" value="0">
-            </div>
+        <label>
+            <input type="checkbox" id="glow" checked>
+            Glow Effect
+        </label>
 
-            <div class="setting">
-                <label>
-                    <input type="checkbox" id="glow" checked>
-                    Neon Glow
-                </label>
-            </div>
+        <label>
+            <input type="checkbox" id="trail" checked>
+            Motion Trail
+        </label>
 
-            <div class="setting">
-                <label>
-                    <input type="checkbox" id="trails" checked>
-                    Motion Trails
-                </label>
-            </div>
-        </section>
+    </div>
 
-        <div class="mobile-controls">
-            <button data-direction="left">←</button>
-            <button data-direction="up">↑</button>
-            <button data-direction="down">↓</button>
-            <button data-direction="right">→</button>
-        </div>
+    <div class="instructions">
+        <h3>How to play?</h3>
+        <p>Use WASD or arrow keys to move the white circle.</p>
+        <p>Catch the balls to earn points.</p>
+        <p>Click anywhere inside the canvas to add a ball.</p>
+    </div>
 
-        <section class="instructions">
-            <h2>How to Play</h2>
-            <p>Use WASD or arrow keys to move the white circle.</p>
-            <p>Catch colored balls to earn 10 points each.</p>
-            <p>Click on the playground to create a new ball.</p>
-            <p>Experiment with speed, gravity and visual effects.</p>
-            <p>Press Space to pause or resume the game.</p>
-        </section>
-    </main>
+    <footer>Made for the μLearn Web Development Challenge</footer>
 
-    <footer>
-        Made with ♡ for the μLearn Web Development Challenge
-    </footer>
+    <script src="main.js"></script>
 
-    <script src="script.js"></script>
 </body>
 </html>
